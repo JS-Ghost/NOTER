@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UniNotes - Browse Subjects</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="navbar-container">
+      <div class="navbar-brand">
+        <img src="../Untitled design.png" alt="UniNotes" class="navbar-logo">
+        <span class="navbar-title">UniNotes</span>
+      </div>
+
+      <ul class="navbar-links">
+        <li><a href="home.html">Home</a></li>
+        <li><a href="subject.html" class="active">Subjects</a></li>
+        <li><a href="upload.html">Upload</a></li>
+        <li><a href="profile.html">Profile</a></li>
+      </ul>
+
+      <button class="btn btn-primary" id="uploadBtn" onclick="window.location.href='upload.html'">+ Upload</button>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-layout">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-section">
+        <h3 class="sidebar-title">All Subjects</h3>
+        <div class="filter-list">
+          <button class="filter-btn active" onclick="selectSubject('all')">All Subjects</button>
+          <button class="filter-btn" onclick="selectSubject('physics')">📌 Physics (24)</button>
+          <button class="filter-btn" onclick="selectSubject('chemistry')">🧪 Chemistry (19)</button>
+          <button class="filter-btn" onclick="selectSubject('mathematics')">🧮 Mathematics (31)</button>
+          <button class="filter-btn" onclick="selectSubject('biology')">🔬 Biology (15)</button>
+          <button class="filter-btn" onclick="selectSubject('history')">📜 History (22)</button>
+          <button class="filter-btn" onclick="selectSubject('literature')">📚 Literature (18)</button>
+          <button class="filter-btn" onclick="selectSubject('programming')">💻 Programming (28)</button>
+          <button class="filter-btn" onclick="selectSubject('design')">🎨 Design (12)</button>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <h3 class="sidebar-title">Filter Options</h3>
+        <div class="filter-list">
+          <button class="sort-btn" onclick="sortNotes('recent')">⏱️ Most Recent</button>
+          <button class="sort-btn" onclick="sortNotes('popular')">⭐ Most Popular</button>
+          <button class="sort-btn" onclick="sortNotes('trending')">📈 Trending</button>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <h3 class="sidebar-title">Difficulty Level</h3>
+        <div class="filter-list">
+          <button class="difficulty-btn" onclick="filterDifficulty('beginner')">🟢 Beginner</button>
+          <button class="difficulty-btn" onclick="filterDifficulty('intermediate')">🟡 Intermediate</button>
+          <button class="difficulty-btn" onclick="filterDifficulty('advanced')">🔴 Advanced</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- CONTENT AREA -->
+    <main class="content">
+      <!-- HEADER -->
+      <div class="content-header">
+        <div>
+          <h1 id="subjectTitle">All Subjects</h1>
+          <p id="subjectCount">Viewing 200+ notes across all subjects</p>
+        </div>
+        <div class="sort-options">
+          <select id="sortBy" class="form-select" style="max-width: 200px;">
+            <option value="recent">Most Recent</option>
+            <option value="popular">Most Popular</option>
+            <option value="trending">Trending</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- SUBJECT CARDS GRID -->
+      <div class="subject-cards-grid" id="subjectCardsGrid">
+        <!-- Subject cards will be populated by JavaScript -->
+      </div>
+
+      <!-- NOTES GRID (shown when subject is selected) -->
+      <div class="notes-grid" id="notesGrid" style="display: none;">
+        <!-- Notes will be populated by JavaScript -->
+      </div>
+
+      <!-- PAGINATION -->
+      <div class="pagination" id="pagination">
+        <button class="btn btn-outline">← Previous</button>
+        <span>Page 1 of 5</span>
+        <button class="btn btn-outline">Next →</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- NOTE DETAIL MODAL -->
+  <div class="modal" id="noteDetailModal">
+    <div class="modal-content modal-lg">
+      <button class="modal-close" onclick="closeModal('noteDetailModal')">&times;</button>
+
+      <!-- Modal Header -->
+      <div class="modal-header">
+        <div class="note-header-content">
+          <div class="note-cover-large" id="modalNoteCover">📚</div>
+          <div>
+            <h2 id="modalNoteTitle">Note Title</h2>
+            <div class="note-meta">
+              <span id="modalNoteAuthor">By Author Name</span>
+              <span class="meta-sep">•</span>
+              <span id="modalNoteSubject">Subject</span>
+              <span class="meta-sep">•</span>
+              <span id="modalNoteDate">2 days ago</span>
+            </div>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-icon" title="Star" onclick="toggleStar(event)">⭐</button>
+          <button class="btn btn-icon" title="Share" onclick="shareNote(event)">↗️</button>
+          <button class="btn btn-primary">Download PDF</button>
+        </div>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="modal-body">
+        <div class="pdf-container">
+          <div class="pdf-placeholder">
+            <div style="text-align: center; padding: 40px;">
+              <div style="font-size: 4rem; margin-bottom: 20px;">📄</div>
+              <h3>PDF Preview</h3>
+              <p style="margin-bottom: 20px; color: var(--text-secondary);">Note document preview would appear here</p>
+              <button class="btn btn-primary">Download Full PDF</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Comments Section -->
+        <div class="comments-section">
+          <h3>Comments (<span id="commentCount">0</span>)</h3>
+
+          <!-- Comment Form -->
+          <form class="comment-form" onsubmit="addComment(event)">
+            <input
+              type="text"
+              class="form-input"
+              id="newComment"
+              placeholder="Add a comment..."
+              required
+            >
+            <button type="submit" class="btn btn-primary">Comment</button>
+          </form>
+
+          <!-- Comments List -->
+          <div class="comments-list" id="commentsList">
+            <!-- Comments will be populated here -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ALERT CONTAINER -->
+  <div id="alertContainer" class="alert-container"></div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

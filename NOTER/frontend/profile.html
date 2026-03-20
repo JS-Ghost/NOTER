@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UniNotes - User Profile</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="navbar-container">
+      <div class="navbar-brand">
+        <img src="../Untitled design.png" alt="UniNotes" class="navbar-logo">
+        <span class="navbar-title">UniNotes</span>
+      </div>
+
+      <ul class="navbar-links">
+        <li><a href="home.html">Home</a></li>
+        <li><a href="subject.html">Subjects</a></li>
+        <li><a href="upload.html">Upload</a></li>
+        <li><a href="profile.html" class="active">Profile</a></li>
+      </ul>
+
+      <button class="btn btn-primary" id="uploadBtn" onclick="window.location.href='upload.html'">+ Upload</button>
+    </div>
+  </nav>
+
+  <!-- PROFILE HEADER SECTION -->
+  <section class="profile-header">
+    <div class="profile-container">
+      <!-- Profile Card -->
+      <div class="profile-card">
+        <div class="profile-avatar">👨‍🎓</div>
+        <div class="profile-info">
+          <h1 id="profileName">John Doe</h1>
+          <p class="profile-subtitle">Computer Science Student</p>
+          <div class="profile-details">
+            <div class="detail-item">
+              <span class="detail-label">Institution</span>
+              <span class="detail-value" id="profileInstitution">MIT</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Department</span>
+              <span class="detail-value" id="profileDepartment">CSE</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Batch</span>
+              <span class="detail-value" id="profileBatch">2021-2025</span>
+            </div>
+          </div>
+          <div class="profile-actions">
+            <button class="btn btn-primary" onclick="editProfile()">✏️ Edit Profile</button>
+            <button class="btn btn-outline" onclick="window.location.href='home.html'">Go to Home</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats Cards -->
+      <div class="stats-grid">
+        <div class="stat-card-large">
+          <div class="stat-number">24</div>
+          <div class="stat-label">Notes Uploaded</div>
+          <div class="stat-change">↑ 3 this month</div>
+        </div>
+        <div class="stat-card-large">
+          <div class="stat-number">1.2K</div>
+          <div class="stat-label">Stars Received</div>
+          <div class="stat-change">↑ 120 this month</div>
+        </div>
+        <div class="stat-card-large">
+          <div class="stat-number">5.3K</div>
+          <div class="stat-label">Downloads</div>
+          <div class="stat-change">↑ 800 this month</div>
+        </div>
+        <div class="stat-card-large">
+          <div class="stat-number">342</div>
+          <div class="stat-label">Comments</div>
+          <div class="stat-change">⭐ Great feedback!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT (Tabs) -->
+  <section class="profile-content">
+    <div class="profile-container">
+      <!-- TAB NAVIGATION -->
+      <div class="tab-navigation">
+        <button class="tab-btn active" onclick="switchTab('myNotes')">📚 My Notes (24)</button>
+        <button class="tab-btn" onclick="switchTab('savedNotes')">⭐ Saved Notes (8)</button>
+        <button class="tab-btn" onclick="switchTab('activity')">📊 Activity</button>
+      </div>
+
+      <!-- TAB: MY NOTES -->
+      <div class="tab-content active" id="myNotesTab">
+        <div class="tab-header">
+          <h2>My Published Notes</h2>
+          <select id="notesSort" class="form-select" style="max-width: 200px;">
+            <option value="recent">Most Recent</option>
+            <option value="popular">Most Popular</option>
+            <option value="mostStars">Most Stars</option>
+          </select>
+        </div>
+
+        <div class="notes-grid" id="myNotesGrid">
+          <!-- My notes will be populated by JavaScript -->
+        </div>
+      </div>
+
+      <!-- TAB: SAVED NOTES -->
+      <div class="tab-content" id="savedNotesTab">
+        <div class="tab-header">
+          <h2>My Saved Notes</h2>
+          <p style="color: var(--text-secondary);">Notes you've starred from other users</p>
+        </div>
+
+        <div class="notes-grid" id="savedNotesGrid">
+          <!-- Saved notes will be populated by JavaScript -->
+        </div>
+      </div>
+
+      <!-- TAB: ACTIVITY -->
+      <div class="tab-content" id="activityTab">
+        <div class="tab-header">
+          <h2>Your Activity</h2>
+          <p style="color: var(--text-secondary);">Recent interactions on the platform</p>
+        </div>
+
+        <div class="activity-feed" id="activityFeed">
+          <!-- Activity items -->
+          <div class="activity-item">
+            <div class="activity-icon">📤</div>
+            <div class="activity-content">
+              <p><strong>You uploaded</strong> "Linear Algebra Fundamentals"</p>
+              <span class="activity-time">2 days ago</span>
+            </div>
+          </div>
+
+          <div class="activity-item">
+            <div class="activity-icon">⭐</div>
+            <div class="activity-content">
+              <p><strong>You starred</strong> "Organic Chemistry Notes" by Sarah Chen</p>
+              <span class="activity-time">3 days ago</span>
+            </div>
+          </div>
+
+          <div class="activity-item">
+            <div class="activity-icon">💬</div>
+            <div class="activity-content">
+              <p><strong>You commented</strong> on "Data Structures" by Alex Kumar</p>
+              <span class="activity-time">5 days ago</span>
+            </div>
+          </div>
+
+          <div class="activity-item">
+            <div class="activity-icon">📤</div>
+            <div class="activity-content">
+              <p><strong>You uploaded</strong> "Quantum Physics - Wave Functions"</p>
+              <span class="activity-time">1 week ago</span>
+            </div>
+          </div>
+
+          <div class="activity-item">
+            <div class="activity-icon">⭐</div>
+            <div class="activity-content">
+              <p><strong>You starred</strong> "Advanced Calculus" by Prof. Kumar</p>
+              <span class="activity-time">2 weeks ago</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NOTE DETAIL MODAL -->
+  <div class="modal" id="noteDetailModal">
+    <div class="modal-content modal-lg">
+      <button class="modal-close" onclick="closeModal('noteDetailModal')">&times;</button>
+
+      <!-- Modal Header -->
+      <div class="modal-header">
+        <div class="note-header-content">
+          <div class="note-cover-large" id="modalNoteCover">📚</div>
+          <div>
+            <h2 id="modalNoteTitle">Note Title</h2>
+            <div class="note-meta">
+              <span id="modalNoteAuthor">By Author Name</span>
+              <span class="meta-sep">•</span>
+              <span id="modalNoteSubject">Subject</span>
+              <span class="meta-sep">•</span>
+              <span id="modalNoteDate">2 days ago</span>
+            </div>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-icon" id="starBtn" title="Star" onclick="toggleStar(event)">⭐</button>
+          <button class="btn btn-icon" title="Share" onclick="shareNote(event)">↗️</button>
+          <button class="btn btn-primary">Download PDF</button>
+        </div>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="modal-body">
+        <div class="pdf-container">
+          <div class="pdf-placeholder">
+            <div style="text-align: center; padding: 40px;">
+              <div style="font-size: 4rem; margin-bottom: 20px;">📄</div>
+              <h3>PDF Preview</h3>
+              <p style="margin-bottom: 20px; color: var(--text-secondary);">Note document preview would appear here</p>
+              <button class="btn btn-primary">Download Full PDF</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Comments Section -->
+        <div class="comments-section">
+          <h3>Comments (<span id="commentCount">0</span>)</h3>
+
+          <!-- Comment Form -->
+          <form class="comment-form" onsubmit="addComment(event)">
+            <input
+              type="text"
+              class="form-input"
+              id="newComment"
+              placeholder="Add a comment..."
+              required
+            >
+            <button type="submit" class="btn btn-primary">Comment</button>
+          </form>
+
+          <!-- Comments List -->
+          <div class="comments-list" id="commentsList">
+            <!-- Comments will be populated here -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ALERT CONTAINER -->
+  <div id="alertContainer" class="alert-container"></div>
+
+  <style>
+    .profile-header {
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      color: white;
+      padding: 60px 20px 40px;
+      min-height: 400px;
+      display: flex;
+      align-items: center;
+    }
+
+    .profile-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .profile-card {
+      display: flex;
+      gap: 40px;
+      background: white;
+      border-radius: 16px;
+      padding: 40px;
+      box-shadow: var(--shadow-lg);
+      color: var(--text-primary);
+      margin-bottom: 30px;
+    }
+
+    .profile-avatar {
+      font-size: 6rem;
+      width: 140px;
+      height: 140px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #f0f4ff, #e5e7ff);
+      border-radius: 16px;
+      flex-shrink: 0;
+    }
+
+    .profile-info {
+      flex: 1;
+    }
+
+    .profile-info h1 {
+      font-size: 2rem;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .profile-subtitle {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+
+    .profile-details {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-bottom: 20px;
+      padding: 20px 0;
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .detail-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .detail-label {
+      font-size: 0.85rem;
+      color: var(--text-tertiary);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .detail-value {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .profile-actions {
+      display: flex;
+      gap: 12px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    .stat-card-large {
+      background: white;
+      border-radius: 12px;
+      padding: 24px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      color: var(--text-primary);
+    }
+
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--primary-color);
+      margin-bottom: 8px;
+    }
+
+    .stat-label {
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .stat-change {
+      font-size: 0.85rem;
+      color: var(--text-tertiary);
+    }
+
+    .profile-content {
+      padding: 40px 20px;
+      background: var(--bg-secondary);
+    }
+
+    .tab-navigation {
+      display: flex;
+      gap: 8px;
+      border-bottom: 2px solid var(--border-color);
+      margin-bottom: 30px;
+    }
+
+    .tab-btn {
+      padding: 12px 20px;
+      background: none;
+      border: none;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      transition: var(--transition);
+    }
+
+    .tab-btn:hover {
+      color: var(--primary-color);
+    }
+
+    .tab-btn.active {
+      color: var(--primary-color);
+      border-bottom-color: var(--primary-color);
+    }
+
+    .tab-content {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    .tab-header {
+      margin-bottom: 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .tab-header h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .activity-feed {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .activity-item {
+      display: flex;
+      gap: 16px;
+      background: white;
+      padding: 16px;
+      border-radius: 8px;
+      border-left: 4px solid var(--primary-color);
+    }
+
+    .activity-icon {
+      font-size: 1.75rem;
+      flex-shrink: 0;
+    }
+
+    .activity-content p {
+      margin: 0;
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .activity-time {
+      font-size: 0.85rem;
+      color: var(--text-tertiary);
+      margin-top: 4px;
+      display: inline-block;
+    }
+
+    @media (max-width: 1024px) {
+      .profile-card {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      .profile-details {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .profile-actions {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .profile-header {
+        padding: 40px 20px 30px;
+        min-height: auto;
+      }
+
+      .profile-card {
+        padding: 24px;
+        gap: 20px;
+      }
+
+      .profile-info h1 {
+        font-size: 1.5rem;
+      }
+
+      .profile-avatar {
+        font-size: 4rem;
+        width: 100px;
+        height: 100px;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .tab-navigation {
+        flex-wrap: wrap;
+      }
+
+      .tab-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UniNotes - Login & Register</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Login Page Specific Styles */
+    .login-container {
+      display: flex;
+      height: 100vh;
+      background: white;
+    }
+
+    .login-left {
+      flex: 0 0 65%;
+      background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .login-left::before {
+      content: '';
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      top: -100px;
+      left: -100px;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .login-left::after {
+      content: '';
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 50%;
+      bottom: -50px;
+      right: -50px;
+      animation: float 8s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+
+    @keyframes slideInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes slideInRight {
+      from {
+        opacity: 0;
+        transform: translateX(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .login-content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      max-width: 500px;
+    }
+
+    .login-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 20px;
+      animation: slideInLeft 0.6s ease;
+    }
+
+    .login-logo img {
+      height: 60px;
+      width: auto;
+      filter: brightness(0) invert(1);
+    }
+
+    .login-title {
+      font-size: 3.5rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      letter-spacing: -2px;
+      animation: slideInLeft 0.7s ease 0.1s backwards;
+    }
+
+    .login-subtitle {
+      font-size: 1.25rem;
+      opacity: 0.9;
+      margin-bottom: 40px;
+      font-weight: 300;
+      animation: slideInLeft 0.7s ease 0.2s backwards;
+    }
+
+    .features {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      text-align: left;
+    }
+
+    .feature {
+      display: flex;
+      gap: 15px;
+      align-items: flex-start;
+      animation: slideInLeft 0.7s ease backwards;
+    }
+
+    .feature:nth-child(1) { animation-delay: 0.3s; }
+    .feature:nth-child(2) { animation-delay: 0.4s; }
+    .feature:nth-child(3) { animation-delay: 0.5s; }
+
+    .feature-icon {
+      font-size: 2rem;
+      flex-shrink: 0;
+    }
+
+    .feature-text h3 {
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .feature-text p {
+      font-size: 0.95rem;
+      opacity: 0.85;
+    }
+
+    .login-right {
+      flex: 0 0 35%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+      background: white;
+      animation: slideInRight 0.6s ease;
+    }
+
+    .login-form-container {
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .form-card {
+      animation: fadeIn 0.3s ease;
+    }
+
+    .form-card.hidden {
+      display: none;
+    }
+
+    .form-card h2 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-bottom: 2rem;
+      color: var(--text-primary);
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .form-label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: var(--text-primary);
+      font-size: 0.95rem;
+    }
+
+    .form-input,
+    .form-select {
+      width: 100%;
+      padding: 12px 16px;
+      border: 2px solid var(--border-color);
+      border-radius: 8px;
+      font-size: 1rem;
+      font-family: inherit;
+      transition: var(--transition);
+    }
+
+    .form-input:focus,
+    .form-select:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+    }
+
+    .form-input::placeholder {
+      color: var(--text-tertiary);
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 12px;
+      margin-top: 1.5rem;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(99, 102, 241, 0.4);
+    }
+
+    .btn-submit:active {
+      transform: translateY(0);
+    }
+
+    .form-toggle {
+      text-align: center;
+      margin-top: 1.5rem;
+      color: var(--text-secondary);
+    }
+
+    .form-toggle a {
+      color: var(--primary-color);
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .form-toggle a:hover {
+      text-decoration: underline;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .form-row .form-group {
+      margin-bottom: 0;
+    }
+
+    @media (max-width: 1024px) {
+      .login-container {
+        flex-direction: column;
+      }
+
+      .login-left {
+        flex: 0 0 40%;
+        padding: 30px 20px;
+      }
+
+      .login-right {
+        flex: 0 0 60%;
+        padding: 30px 20px;
+      }
+
+      .login-title {
+        font-size: 2.5rem;
+      }
+
+      .login-logo img {
+        height: 50px;
+      }
+
+      .features {
+        gap: 15px;
+      }
+
+      .feature-text h3 {
+        font-size: 0.95rem;
+      }
+
+      .feature-text p {
+        font-size: 0.85rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .login-left {
+        display: none;
+      }
+
+      .login-right {
+        flex: 1;
+        padding: 20px;
+      }
+
+      .login-form-container {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <!-- LEFT SIDE -->
+    <div class="login-left">
+      <div class="login-content">
+        <div class="login-logo">
+          <img src="../Untitled design.png" alt="UniNotes">
+          <span style="font-size: 2.5rem; font-weight: 800;">UniNotes</span>
+        </div>
+        <h1 class="login-title">Welcome</h1>
+        <p class="login-subtitle">Share knowledge, grow together</p>
+
+        <div class="features">
+          <div class="feature">
+            <div class="feature-icon">📚</div>
+            <div class="feature-text">
+              <h3>Share Notes</h3>
+              <p>Upload and share study materials with your institution</p>
+            </div>
+          </div>
+
+          <div class="feature">
+            <div class="feature-icon">🎓</div>
+            <div class="feature-text">
+              <h3>Multi-Tenant</h3>
+              <p>Each university has its own secure space</p>
+            </div>
+          </div>
+
+          <div class="feature">
+            <div class="feature-icon">⭐</div>
+            <div class="feature-text">
+              <h3>Community</h3>
+              <p>Star and comment on notes from peers</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="login-right">
+      <div class="login-form-container">
+        <!-- LOGIN FORM -->
+        <div class="form-card" id="loginForm">
+          <h2>Login</h2>
+          <form id="loginFormElement">
+            <div class="form-group">
+              <label class="form-label">Username</label>
+              <input
+                type="text"
+                id="loginUsername"
+                class="form-input"
+                placeholder="Enter your username"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Password</label>
+              <input
+                type="password"
+                id="loginPassword"
+                class="form-input"
+                placeholder="Enter your password"
+                required
+              >
+            </div>
+
+            <button type="submit" class="btn-submit">Login</button>
+          </form>
+
+          <div class="form-toggle">
+            Don't have an account?
+            <a href="#" id="loginToggle" onclick="showRegisterForm(); return false;">Register</a>
+          </div>
+        </div>
+
+        <!-- REGISTER FORM -->
+        <div class="form-card hidden" id="registerForm">
+          <h2>Create Account</h2>
+          <form id="registerFormElement">
+            <div class="form-group">
+              <label class="form-label">Institution</label>
+              <input
+                type="text"
+                id="registerInstitution"
+                class="form-input"
+                placeholder="e.g., MIT, Stanford"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Student ID</label>
+              <input
+                type="text"
+                id="registerStudentId"
+                class="form-input"
+                placeholder="e.g., CSE20001"
+                required
+              >
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Department</label>
+                <select id="registerDepartment" class="form-select" required>
+                  <option value="">Select a department</option>
+                  <option value="CSE">Computer Science</option>
+                  <option value="CE">Civil Engineering</option>
+                  <option value="ECE">Electronics</option>
+                  <option value="ME">Mechanical</option>
+                  <option value="BT">Biotech</option>
+                  <option value="OTHER">Other</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Batch</label>
+                <select id="registerBatch" class="form-select" required>
+                  <option value="">Select batch</option>
+                  <option value="2020-2024">2020-2024</option>
+                  <option value="2021-2025">2021-2025</option>
+                  <option value="2022-2026">2022-2026</option>
+                  <option value="2023-2027">2023-2027</option>
+                  <option value="2024-2028">2024-2028</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Email</label>
+              <input
+                type="email"
+                id="registerEmail"
+                class="form-input"
+                placeholder="your.email@university.edu"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Username</label>
+              <input
+                type="text"
+                id="registerUsername"
+                class="form-input"
+                placeholder="Choose a unique username"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Password</label>
+              <input
+                type="password"
+                id="registerPassword"
+                class="form-input"
+                placeholder="Create a strong password"
+                required
+              >
+            </div>
+
+            <button type="submit" class="btn-submit">Register</button>
+          </form>
+
+          <div class="form-toggle">
+            Already have an account?
+            <a href="#" id="registerToggle" onclick="showLoginForm(); return false;">Login</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
